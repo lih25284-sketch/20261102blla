@@ -1047,7 +1047,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S1Mgr
   btnStart: {fileID: 1616750964}
-  btnExit: {fileID: 0}
+  btnExit: {fileID: 1616750964}
 --- !u!1 &308986935
 GameObject:
   m_ObjectHideFlags: 0
@@ -2537,8 +2537,7 @@ MonoBehaviour:
   winText: {fileID: 438469705}
   targetScore: 4
   "\u6536\u96C6\u97F3\u6548": {fileID: 8300000, guid: 32219825625a3064984eb8f60db7e584, type: 3}
-  "win\u97F3\u6548\u6536\u96C6": {fileID: 8300000, guid: 9d5b573b41aabf747a2519a7b0623cea, type: 3}
-  audioSource: {fileID: 932791366}
+  "Win\u97F3\u6548": {fileID: 0}
 --- !u!82 &932791366
 AudioSource:
   m_ObjectHideFlags: 0

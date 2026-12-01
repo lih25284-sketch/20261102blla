@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
  
     void Awake()
     {
-        rb = GetComponent();
+        rb = GetComponent<Rigidbody>();
  
         moveAction = InputSystem.actions.FindAction("Move");
     }
@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
  
     void Update()
     {
-        moveInput = moveAction.ReadValue();
+        moveInput = moveAction.ReadValue<Vector2>();
     }
  
     void FixedUpdate()
@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
         {
             score++;
              
-            GAMEDB.Audio.Play(收集音效);
+            GameDB.Audio.Play(收集音效);
             //audioSource.PlayOneShot(收集音效);
  
             UpdateScoreUI();
@@ -83,7 +83,7 @@ public class PlayerController : MonoBehaviour
     {
         if (score >= targetScore)
         {
-            GAMEDB.Audio.Play(Win音效);
+            GameDB.Audio.Play(Win音效);
             //audioSource.PlayOneShot(Win音效);
             winText.gameObject.SetActive(true);
         }

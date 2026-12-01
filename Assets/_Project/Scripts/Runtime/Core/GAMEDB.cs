@@ -1,6 +1,6 @@
 using UnityEngine;
  
-public class GAMEDB 
+public class GameDB 
 {
-    public static AUDIO Audio;
+    public static AudioMgr Audio;
 }

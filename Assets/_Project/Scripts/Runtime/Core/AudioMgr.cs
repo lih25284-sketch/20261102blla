@@ -1,17 +1,17 @@
 using System;
 using UnityEngine;
  
-public class AUDIO : MonoBehaviour
+public class AudioMgr : MonoBehaviour
 {
-    public AudioSource  audioSource;
+    public AudioSource audioSource;
  
     private void Awake()
     {
         //如果GameDB的Audio 不存在
-        if (GAMEDB.Audio == null)
+        if (GameDB.Audio == null)
         {
-            GAMEDB.Audio = this;   //連動自己
-            audioSource = GetComponent<AudioSource();  //自己抓AudioSource元件來用
+            GameDB.Audio = this;   //連動自己
+            audioSource = GetComponent<AudioSource>();  //自己抓AudioSource元件來用
             DontDestroyOnLoad(this.gameObject); //禁止銷毀
         }
         else  //否則表示 AudioMgr 已經存在
