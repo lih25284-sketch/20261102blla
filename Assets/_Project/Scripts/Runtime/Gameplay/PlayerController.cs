@@ -2,26 +2,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
  
- 
 public class PlayerController : MonoBehaviour
 {
     public float speed = 10f;
- 
-    private Rigidbody rb;
-    private Vector2 moveInput;
-    private InputAction moveAction;
-    private int score = 0;
-    public TextMeshProUGUI scoreText;
- 
-    //public TextMeshProUGUI winText;
-    public GameObject winPanel;
-    public int targetScore = 4;
- 
     public AudioClip 收集音效;
     public AudioClip Win音效;
      
     //私有變數
-    private bool isGameWin = false;
+    private Rigidbody rb;
+    private Vector2 moveInput;
+    private InputAction moveAction;
+ 
  
     void Awake()
     {
@@ -31,8 +22,7 @@ public class PlayerController : MonoBehaviour
     
     private void Start()
     {
-        UpdateScoreUI();
-        winPanel.gameObject.SetActive(false);
+         
     }
  
     void OnEnable()
@@ -62,36 +52,30 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("PickUp"))
         {
             //遊戲更新 
-            UpdateScoreUI();      //更新畫面
+            if (GameDB.isGameOver == false)
+            {
+                GameDB.CurrentScore++;
+                GameDB.Audio.Play(收集音效); 
+            }
+             
             CheckWinCondition();  //確認結束調整
  
             other.gameObject.SetActive(false);   //銷毀物件
         }
     }
-     
-    private void UpdateScoreUI()
-    {
-        if (isGameWin == false)  // 尚未 win (false) 
-        {
-            score++;
-            GameDB.Audio.Play(收集音效);
-            scoreText.text = "Score: " + score;
-        }
-    }
-     
+  
     private void CheckWinCondition()
     {
         //如果已經Win , 就跳過
-        if (isGameWin)
+        if (GameDB.isGameOver)
         {
             return;   //跳過, 下面不執行
         }
          
-        if (score >= targetScore)
+        if ( GameDB.CurrentScore >= GameDB.WinScore)
         {
-            isGameWin = true;
+            GameDB.isGameOver = true;
             GameDB.Audio.Play(Win音效);
-            winPanel.gameObject.SetActive(true);
         }
     }
      
