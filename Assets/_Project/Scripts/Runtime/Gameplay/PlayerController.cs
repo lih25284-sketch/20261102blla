@@ -13,25 +13,26 @@ public class PlayerController : MonoBehaviour
     private int score = 0;
     public TextMeshProUGUI scoreText;
  
-    public TextMeshProUGUI winText;
+    //public TextMeshProUGUI winText;
+    public GameObject winPanel;
     public int targetScore = 4;
  
     public AudioClip 收集音效;
     public AudioClip Win音效;
-    //public AudioSource  audioSource;
+     
+    //私有變數
+    private bool isGameWin = false;
  
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
- 
+        rb = GetComponent();
         moveAction = InputSystem.actions.FindAction("Move");
     }
     
     private void Start()
     {
         UpdateScoreUI();
-        winText.gameObject.SetActive(false);
- 
+        winPanel.gameObject.SetActive(false);
     }
  
     void OnEnable()
@@ -46,7 +47,7 @@ public class PlayerController : MonoBehaviour
  
     void Update()
     {
-        moveInput = moveAction.ReadValue<Vector2>();
+        moveInput = moveAction.ReadValue();
     }
  
     void FixedUpdate()
@@ -60,32 +61,37 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("PickUp"))
         {
-            score++;
-             
-            GameDB.Audio.Play(收集音效);
-            //audioSource.PlayOneShot(收集音效);
+            //遊戲更新 
+            UpdateScoreUI();      //更新畫面
+            CheckWinCondition();  //確認結束調整
  
-            UpdateScoreUI();
-            CheckWinCondition();
- 
-            Debug.Log("Score: " + score);
- 
-            other.gameObject.SetActive(false);
+            other.gameObject.SetActive(false);   //銷毀物件
         }
     }
      
     private void UpdateScoreUI()
     {
-        scoreText.text = "Score: " + score;
+        if (isGameWin == false)  // 尚未 win (false) 
+        {
+            score++;
+            GameDB.Audio.Play(收集音效);
+            scoreText.text = "Score: " + score;
+        }
     }
      
     private void CheckWinCondition()
     {
+        //如果已經Win , 就跳過
+        if (isGameWin)
+        {
+            return;   //跳過, 下面不執行
+        }
+         
         if (score >= targetScore)
         {
+            isGameWin = true;
             GameDB.Audio.Play(Win音效);
-            //audioSource.PlayOneShot(Win音效);
-            winText.gameObject.SetActive(true);
+            winPanel.gameObject.SetActive(true);
         }
     }
      

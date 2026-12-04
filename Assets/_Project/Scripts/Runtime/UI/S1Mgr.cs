@@ -4,26 +4,31 @@ using UnityEngine.UI;
  
 public class S1Mgr : MonoBehaviour
 {
-    public Button btnStart;
-    public Button btnExit;
+    public Button btnMain;
+    public Button btnRestart;
+    public Button btnBackToMenu;
+     
      
     void Start()
     {
-        btnStart.onClick.AddListener(OnStartClick);
-        btnExit.onClick.AddListener(OnExitClick);
+        btnMain.onClick.AddListener(OnMainClick);
+        btnRestart.onClick.AddListener(OnBtnRestartClick);
+        btnBackToMenu.onClick.AddListener(OnMainClick);  //跟btnMain 同一個方法即可
     }
+ 
+ 
+ 
     void Update()
     {
          
     }
      
-    private void OnStartClick()
+    private void OnBtnRestartClick()
+    {
+        SceneManager.LoadScene("S1"); 
+    }
+    private void OnMainClick()
     {
         SceneManager.LoadScene("S0");
-    }
-     
-    private void OnExitClick()
-    {
-        Application.Quit();
     }
 }
