@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public float speed = 10f;
+    
+    
     public AudioClip 收集音效;
     public AudioClip Win音效;
      
@@ -16,7 +18,7 @@ public class PlayerController : MonoBehaviour
  
     void Awake()
     {
-        rb = GetComponent();
+        rb = GetComponent<Rigidbody>();
         moveAction = InputSystem.actions.FindAction("Move");
     }
     
@@ -37,7 +39,7 @@ public class PlayerController : MonoBehaviour
  
     void Update()
     {
-        moveInput = moveAction.ReadValue();
+        moveInput = moveAction.ReadValue<Vector2>();
     }
  
     void FixedUpdate()

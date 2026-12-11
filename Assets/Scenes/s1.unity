@@ -778,6 +778,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 603e01958b1fedb4b9d31b492848b4c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S1Mgr
+  btnMain: {fileID: 1616750964}
+  btnRestart: {fileID: 1830918541}
+  btnBackToMenu: {fileID: 1510568356}
+  scoreText: {fileID: 1216856475}
+  winPanel: {fileID: 536992064}
 --- !u!1 &412934657
 GameObject:
   m_ObjectHideFlags: 0
@@ -1719,11 +1724,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 10
-  scoreText: {fileID: 1216856475}
-  winText: {fileID: 438469705}
-  targetScore: 4
-  "\u6536\u96C6\u97F3\u6548": {fileID: 8300000, guid: 32219825625a3064984eb8f60db7e584, type: 3}
-  "Win\u97F3\u6548": {fileID: 0}
+  "\u6536\u96C6\u97F3\u6548": {fileID: 8300000, guid: 9ef45aa667ecca848a5aa6e40772aa7f, type: 3}
+  "Win\u97F3\u6548": {fileID: 8300000, guid: 027cfc5d28da2ff4c81cda8b4330eed9, type: 3}
 --- !u!82 &932791366
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1735,7 +1737,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 32219825625a3064984eb8f60db7e584, type: 3}
+  m_Resource: {fileID: 8300000, guid: 1dcc58b71c9e3d04aa5290739cd7be76, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
